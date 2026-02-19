@@ -33,6 +33,7 @@
 
 <script src="translations.js"></script>
 <script src="i18n.js"></script>
+<script src="script.js"></script>
 
 <script>
   // Hardcoded products - always displayed
@@ -94,7 +95,7 @@
         }
         
         localStorage.setItem('swadeshi_cart', JSON.stringify(cart));
-        alert(i18n.t('alerts.added_to_cart'));
+        toast(i18n.t('misc.added_to_cart_toast'));
         
         // Dispatch event to update cart count if needed
         document.dispatchEvent(new Event('cart-updated'));

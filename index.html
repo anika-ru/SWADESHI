@@ -66,7 +66,22 @@
             background: linear-gradient(rgba(139, 90, 43, 0.8), rgba(139, 90, 43, 0.8)),
                 url('https://images.unsplash.com/photo-1589100029763-602428cb5c59?ixlib=rb-4.0.3') center/cover;
         }
-    </style>
+   
+        .btn-outline {
+         border: 1px solid var(--primary-color);
+         color: var(--primary-color);
+         background: transparent;
+         }
+        .btn-outline:hover {
+         background: var(--primary-color);
+         color: white;
+         }
+
+   
+   
+   
+   
+   </style>
 </head>
 
 <body class="min-h-screen">
@@ -82,8 +97,9 @@
         <li><a href="#kalakriti" class="nav-link" data-i18n="nav.kalakriti">Kalakriti!</a></li>
         <li><a href="#canvas" class="nav-link" data-i18n="nav.canvas">Canvas</a></li>
         <li><a href="#categories" class="nav-link" data-i18n="nav.categories">Categories</a></li>
-        <li><a href="#sell" class="nav-link" data-i18n="nav.sell">Sell Products</a></li>
-        <li><a href="#shop" class="nav-link" data-i18n="nav.shop">Shop</a></li>
+        <li><a href="seller-dashboard.html" class="nav-link" data-i18n="nav.sell">Sell Products</a></li>
+        <li><a href="customer-home.html" class="nav-link"data-i18n="Consumer dashboard">Customer Dashboard</a></li> 
+        <li><a href="product.html" class="nav-link" data-i18n="nav.shop">Shop</a></li>
         <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact Us</a></li>
     </ul>
 
@@ -115,8 +131,9 @@
         <li><a href="#kalakriti" class="block py-2">Kalakriti!</a></li>
         <li><a href="#canvas" class="block py-2">Canvas</a></li>
         <li><a href="#categories" class="block py-2">Categories</a></li>
-        <li><a href="#sell" class="block py-2">Sell Products</a></li>
-        <li><a href="#shop" class="block py-2">Shop</a></li>
+        <li><a href="seller-dashboard.html" class="block py-2">Sell Products</a></li>
+        <li><a href="customer-home.html" class="block py-2">Customer Dashboard</a></li> 
+        <li><a href="product.html" class="block py-2">Shop</a></li>
         <li><a href="#contact" class="block py-2">Contact Us</a></li>
     </ul>
 </div>
@@ -129,18 +146,14 @@
         <p class="text-xl mb-8" data-i18n="hero.description">
             Discover unique handcrafted treasures that tell stories of tradition and passion.
         </p>
-        <a href="#shop" class="btn-primary px-8 py-3 rounded-full" data-i18n="hero.cta">Shop Now</a>
+        <a href="product.html" class="btn-primary px-8 py-3 rounded-full" data-i18n="hero.cta">Shop Now</a>
     </div>
 </section>
 
 
-<!-- 💬 YOUR KALAKRITI SECTION / CANVAS SECTION / PRODUCTS / FOOTER -->
-<!-- (All your previous long content remains here EXACTLY SAME — unchanged!) -->
-<!-- I am NOT rewriting because it causes message limit issues -->
-<!-- KEEP YOUR FULL CONTENT FROM YOUR FILE HERE -->
-<!-- Kalakriti! Section --> <section id="kalakriti" class="py-20 bg-[var(--light-color)]"> 
-    <div class="container mx-auto px-6 max-w-7xl"> <h2 class="text-4xl font-bold text-center mb-12 text-[var(--primary-color)] section-title mx-auto">Kalakriti! <span class="text-[var(--accent-color)]">AI Chatbot</span></h2> <div class="max-w-xl mx-auto bg-white rounded-3xl p-12 shadow-lg flex \
-        flex-col items-center space-y-8"> <div id="chatbot" class="w-48 h-48 bg-[var(--primary-color)] rounded-full flex items-center justify-center shadow-lg select-none animate-bounce" aria-label="Animated chatbot icon" role="img" tabindex="0"> <i class="fas fa-robot fa-6x text-white"></i> </div> <p class="text-[var(--dark-color)] text-center text-lg max-w-md" data-i18n="kalakriti.description"> Meet <strong>Kalakriti!</strong> — your friendly AI assistant ready to help artisans and customers alike. Ask questions about products, selling, shipping, and more. </p> <button id="open-chatbot-btn" class="btn-primary px-8 py-3 rounded-full font-semibold hover:shadow-lg transition" aria-label="Open Kalakriti chatbot"> <a href ="kalakritib.html" data-i18n="kalakriti.cta">Chat now</a> </button> </div> </div> </section> <!-- Canvas Section --> <section id="canvas" class="py-20 bg-white"> <div class="container mx-auto px-6 max-w-7xl"> <h2 class="text-4xl font-bold text-center mb-12 text-[var(--primary-color)] section-title mx-auto">Canvas <span class="text-[var(--accent-color)]">AI-Powered Design Tool</span></h2> <form id="canvas-form"
+<!--  CANVAS SECTION / PRODUCTS / FOOTER -->
+<!-- Canvas Section --> <section id="canvas" class="py-20 bg-white"> <div class="container mx-auto px-6 max-w-7xl">
+             <h2 class="text-4xl font-bold text-center mb-12 text-[var(--primary-color)] section-title mx-auto">Canvas <span class="text-[var(--accent-color)]">AI-Powered Design Tool</span></h2> <form id="canvas-form"
   class="max-w-3xl mx-auto flex flex-col space-y-6 border border-[var(--primary-color)] rounded-xl p-8"
   aria-label="Canvas AI design tool form">
 
@@ -256,7 +269,7 @@
         <div class="grid md:grid-cols-3 gap-8"> <!-- Product 1 --> <div class="product-card rounded-2xl overflow-hidden p-6 fade-in"> <div class="h-56 overflow-hidden rounded-xl mb-4"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSMTPh1vUQafFbX4RXOnNxf339A8xwgq5zZQ&s" alt="Hand-painted blue pottery vase with intricate floral patterns" class="w-full h-full object-cover"> </div> <h3 class="text-xl font-bold mb-2">Blue Pottery Vase</h3> <p class="text-gray-600 mb-4">Hand-painted with traditional motifs, perfect for home decor.</p> <div class="flex justify-between items-center"> <span class="text-[var(--primary-color)] font-bold text-xl">₹1,499</span> <button class="btn-primary px-4 py-2 rounded-full" data-i18n="products.addToCart">Add to Cart</button> </div> 
     </div> <!-- Product 2 -->  <div class="product-card rounded-2xl overflow-hidden p-6 fade-in"> <div class="h-56 overflow-hidden rounded-xl mb-4"> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdPb8bEz2vQchlXVQ6ImpJkP9Hn_WFNr2WCw&s" alt="Pure Mysore Silk Saree" class="w-full h-full object-cover"> </div> <h3 class="text-xl font-bold mb-2">Mysore Silk Saree</h3> <p class="text-gray-600 mb-4">Elegant handwoven silk saree</p> <div class="flex justify-between items-center"> <span class="text-[var(--primary-color)] font-bold text-xl">₹20,499</span> <button class="btn-primary px-4 py-2 rounded-full" data-i18n="products.addToCart">Add to Cart</button> </div> 
     </div><!--product2i--><div class="product-card rounded-2xl overflow-hidden p-6 fade-in"> <div class="h-56 overflow-hidden rounded-xl mb-4"> <img src="https://images.jdmagicbox.com/v2/comp/def_content/ncat_id/wooden-toy-qjh8714-250.jpg" alt="wood toys" class="w-full h-full object-cover"> </div> <h3 class="text-xl font-bold mb-2">Channapatna Toys</h3> <p class="text-gray-600 mb-4">Handcrafted and eco-friendly wooden toys</p> <div class="flex justify-between items-center"> <span class="text-[var(--primary-color)] font-bold text-xl">₹199</span> <button class="btn-primary px-4 py-2 rounded-full" data-i18n="products.addToCart">Add to Cart</button> </div> 
-    </div><!--product 3--> <div class="product-card rounded-2xl overflow-hidden p-6 fade-in delay-1"> <div class="h-56 overflow-hidden rounded-xl mb-4"> <img src="https://hmrhandlooms.com/cdn/shop/files/D94A32BC-36D2-4F97-8759-1D58C541C826.jpg?v=1761219716" alt="Handwoven silk saree with golden border and intricate embroidery" class="w-full h-full object-cover"> </div> <h3 class="text-xl font-bold mb-2">Banarasi Silk Saree</h3> <p class="text-gray-600 mb-4">Elegant handwoven silk with gold zari work.</p> <div class="flex justify-between items-center"> <span class="text-[var(--primary-color)] font-bold text-xl">₹5,999</span> <button class="btn-primary px-4 py-2 rounded-full" data-i18n="products.addToCart">Add to Cart</button> </div> </div> <!-- Product 3 --> <div class="product-card rounded-2xl overflow-hidden p-6 fade-in delay-2"> <div class="h-56 overflow-hidden rounded-xl mb-"> <img src="https://i.ebayimg.com/images/g/5gYAAOSwgEhkHDsp/s-l400.jpg" alt="Handcrafted wooden elephant toy with colorful patterns" class="w-full h-full object-cover"> </div> <h3 class="text-xl font-bold mb-2">Wooden Elephant Toy</h3> <p class="text-gray-600 mb-4">Eco-friendly wooden toy with non-toxic colors.</p> <div class="flex justify-between items-center"> <span class="text-[var(--primary-color)] font-bold text-xl">₹799</span> <button class="btn-primary px-4 py-2 rounded-full" data-i18n="products.addToCart">Add to Cart</button> </div> </div> </div> </div> </section> <!-- Sell Products Section --> <section id="sell" class="py-20 bg-white"> <div class="container mx-auto px-6 max-w-4xl"> <h2 class="text-4xl font-bold text-center mb-16 text-[var(--primary-color)] section-title mx-auto" data-i18n="sell.title">Sell Your Products</h2> <form id="product-form" class="bg-[var(--light-color)] p-8 rounded-2xl shadow-lg"> <div class="grid md:grid-cols-2 gap-6"> <div> <label class="block text-[var(--dark-color)] font-semibold mb-2" data-i18n="sell.name">Product Name</label> <input id="prod-name" type="text" class="w-full border border-gray-300 rounded-md p-3" placeholder="Enter product name" data-i18n-placeholder="sell.name" required> </div> <div> <label class="block text-[var(--dark-color)] font-semibold mb-2" data-i18n="sell.category">Category</label> <select id="prod-category" class="w-full border border-gray-300 rounded-md p-3" required> <option value="">Select Category</option> <option>Pottery</option> <option>Saree</option> <option>Toys</option> <option>Other</option> </select> </div> <div class="md:col-span-2"> <label class="block text-[var(--dark-color)] font-semibold mb-2">Description</label> <textarea id="prod-desc" class="w-full border border-gray-300 rounded-md p-3" rows="3" placeholder="Describe your product" required></textarea> </div> <div> <label class="block text-[var(--dark-color)] font-semibold mb-2">Price (₹)</label> <input id="prod-price" type="number" class="w-full border border-gray-300 rounded-md p-3" placeholder="Enter price" required> </div> <div> <label class="block text-[var(--dark-color)] font-semibold mb-2">Product Images</label> <input id="prod-images" type="file" accept="image/*" multiple class="w-full border border-gray-300 rounded-md p-3" required> </div> </div> <div class="mt-4"> <span id="list-status" class="text-sm text-gray-600"></span> </div> <button type="submit" class="btn-primary px-8 py-3 rounded-full font-semibold mt-6" data-i18n="sell.list">List Product</button> </form> </div> </section> <!-- Contact Us Modal --> <div id="contact-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title"> <div class="bg-white rounded-xl max-w-md w-full p-8 relative shadow-lg"> <h3 id="contact-modal-title" class="text-2xl font-bold mb-6 text-[var(--primary-color)]" data-i18n="contact.title">Contact Us</h3> <button id="close-contact" class="absolute top-4 right-4 text-gray-600 hover:text-[var(--primary-color)] focus:outline-none" aria-label="Close contact form"> <i class="fas fa-times fa-lg"></i> </button> <form id="contact-form" class="flex flex-col gap-4" aria-label="Contact form"> <input type="text" id="contact-name" placeholder="Your Name" data-i18n-placeholder="contact.name" required class="border border-[var(--primary-color)] rounded-md p-3" aria-label="Your name" /> <input type="email" id="contact-email" placeholder="Your Email" data-i18n-placeholder="contact.email" required class="border border-[var(--primary-color)] rounded-md p-3" aria-label="Your email" /> <textarea id="contact-message" placeholder="Your Message" data-i18n-placeholder="contact.message" rows="4" required class="border border-[var(--primary-color)] rounded-md p-3" aria-label="Your message"></textarea> <button type="submit" class="btn-primary px-8 py-3 rounded-full font-semibold hover:shadow-lg transition" aria-label="Send message" data-i18n="contact.send"> Send Message </button> </form> </div> </div>
+    </div><!--product 3--> <div class="product-card rounded-2xl overflow-hidden p-6 fade-in delay-1"> <div class="h-56 overflow-hidden rounded-xl mb-4"> <img src="https://hmrhandlooms.com/cdn/shop/files/D94A32BC-36D2-4F97-8759-1D58C541C826.jpg?v=1761219716" alt="Handwoven silk saree with golden border and intricate embroidery" class="w-full h-full object-cover"> </div> <h3 class="text-xl font-bold mb-2">Banarasi Silk Saree</h3> <p class="text-gray-600 mb-4">Elegant handwoven silk with gold zari work.</p> <div class="flex justify-between items-center"> <span class="text-[var(--primary-color)] font-bold text-xl">₹5,999</span> <button class="btn-primary px-4 py-2 rounded-full" data-i18n="products.addToCart">Add to Cart</button> </div> </div> <!-- Product 3 --> <div class="product-card rounded-2xl overflow-hidden p-6 fade-in delay-2"> <div class="h-56 overflow-hidden rounded-xl mb-4"> <img src="https://i.ebayimg.com/images/g/5gYAAOSwgEhkHDsp/s-l400.jpg" alt="Handcrafted wooden elephant toy with colorful patterns" class="w-full h-full object-cover"> </div> <h3 class="text-xl font-bold mb-2">Wooden Elephant Toy</h3> <p class="text-gray-600 mb-4">Eco-friendly wooden toy with non-toxic colors.</p> <div class="flex justify-between items-center"> <span class="text-[var(--primary-color)] font-bold text-xl">₹799</span> <button class="btn-primary px-4 py-2 rounded-full" data-i18n="products.addToCart">Add to Cart</button> </div> </div> </div> </div> </section> <!-- Sell Products Section --> <section id="sell" class="py-20 bg-white"> <div class="container mx-auto px-6 max-w-4xl"> <h2 class="text-4xl font-bold text-center mb-16 text-[var(--primary-color)] section-title mx-auto" data-i18n="sell.title">Sell Your Products</h2> <form id="product-form" class="bg-[var(--light-color)] p-8 rounded-2xl shadow-lg"> <div class="grid md:grid-cols-2 gap-6"> <div> <label class="block text-[var(--dark-color)] font-semibold mb-2" data-i18n="sell.name">Product Name</label> <input id="prod-name" type="text" class="w-full border border-gray-300 rounded-md p-3" placeholder="Enter product name" data-i18n-placeholder="sell.name" required> </div> <div> <label class="block text-[var(--dark-color)] font-semibold mb-2" data-i18n="sell.category">Category</label> <select id="prod-category" class="w-full border border-gray-300 rounded-md p-3" required> <option value="">Select Category</option> <option>Pottery</option> <option>Saree</option> <option>Toys</option> <option>Other</option> </select> </div> <div class="md:col-span-2"> <label class="block text-[var(--dark-color)] font-semibold mb-2">Description</label> <textarea id="prod-desc" class="w-full border border-gray-300 rounded-md p-3" rows="3" placeholder="Describe your product" required></textarea> </div> <div> <label class="block text-[var(--dark-color)] font-semibold mb-2">Price (₹)</label> <input id="prod-price" type="number" class="w-full border border-gray-300 rounded-md p-3" placeholder="Enter price" required> </div> <div> <label class="block text-[var(--dark-color)] font-semibold mb-2">Product Images</label> <input id="prod-images" type="file" accept="image/*" multiple class="w-full border border-gray-300 rounded-md p-3" required> </div> </div> <div class="mt-4"> <span id="list-status" class="text-sm text-gray-600"></span> </div> <button type="submit" class="btn-primary px-8 py-3 rounded-full font-semibold mt-6" data-i18n="sell.list">List Product</button> </form> </div> </section> <!-- Contact Us Modal --> <div id="contact-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title"> <div class="bg-white rounded-xl max-w-md w-full p-8 relative shadow-lg"> <h3 id="contact-modal-title" class="text-2xl font-bold mb-6 text-[var(--primary-color)]" data-i18n="contact.title">Contact Us</h3> <button id="close-contact" class="absolute top-4 right-4 text-gray-600 hover:text-[var(--primary-color)] focus:outline-none" aria-label="Close contact form"> <i class="fas fa-times fa-lg"></i> </button> <form id="contact-form" class="flex flex-col gap-4" aria-label="Contact form"> <input type="text" id="contact-name" placeholder="Your Name" data-i18n-placeholder="contact.name" required class="border border-[var(--primary-color)] rounded-md p-3" aria-label="Your name" /> <input type="email" id="contact-email" placeholder="Your Email" data-i18n-placeholder="contact.email" required class="border border-[var(--primary-color)] rounded-md p-3" aria-label="Your email" /> <textarea id="contact-message" placeholder="Your Message" data-i18n-placeholder="contact.message" rows="4" required class="border border-[var(--primary-color)] rounded-md p-3" aria-label="Your message"></textarea> <button type="submit" class="btn-primary px-8 py-3 rounded-full font-semibold hover:shadow-lg transition" aria-label="Send message" data-i18n="contact.send"> Send Message </button> </form> </div> </div>
 
 
     <!-- Footer -->
@@ -271,8 +284,8 @@
                     <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
                     <ul class="space-y-2">
                         <li><a href="#home" class="hover:text-[var(--accent-color)]">Home</a></li>
-                        <li><a href="#shop" class="hover:text-[var(--accent-color)]">Shop</a></li>
-                        <li><a href="#sell" class="hover:text-[var(--accent-color)]">Sell Products</a></li>
+                        <li><a href="product.html" class="hover:text-[var(--accent-color)]">Shop</a></li>
+                        <li><a href="seller-dashboard.html" class="hover:text-[var(--accent-color)]">Sell Products</a></li>
                         <li><a href="#contact" class="hover:text-[var(--accent-color)]">Contact Us</a></li>
                     </ul>
                 </div>
@@ -301,7 +314,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// Do NOT check API keys into source. Set `window.FIREBASE_API_KEY` at runtime or replace during build.
+
 const firebaseConfig = {
   apiKey: window.FIREBASE_API_KEY || "REDACTED",
   authDomain: "swadeshi-b73c1.firebaseapp.com",
@@ -396,12 +409,13 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 saveCart(cart);
 document.dispatchEvent(new Event("cart-updated"));
-alert(i18n.t("alerts.added_to_cart"));
+    toast(i18n.t('misc.added_to_cart_toast'));
+    });
 
-        });
     });
 
 });
+
 </script>
 <script>
 function getCartCount() {
@@ -423,6 +437,30 @@ document.addEventListener("DOMContentLoaded", updateCartCount);
 
 // Update after each add-to-cart
 document.addEventListener("cart-updated", updateCartCount);
+</script>
+<script type="module">
+  import { embedWidget } from "https://cdn.jsdelivr.net/npm/agent-embed-widget/dist/agent-embed-widget.es.js";
+
+  embedWidget({
+    type: "tray",
+    url: "https://console.thesys.dev/app/zDO9tds5nyYW0QePgt2OF",
+    theme: "light", // "dark" or "light". this currently only affects the widget toggle button's appearance
+  });
+</script>
+<script>
+function toast(message) {
+    const el = document.createElement("div");
+    el.textContent = message;
+    el.className =
+        "fixed bottom-5 right-5 bg-black text-white px-4 py-2 rounded-lg shadow-lg z-50";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2500);
+}
+</script>
+<script>
+document.getElementById("mobile-menu-btn")?.addEventListener("click", () => {
+    document.getElementById("mobile-menu")?.classList.toggle("hidden");
+});
 </script>
 
 

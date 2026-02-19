@@ -195,9 +195,35 @@ async function loadFeaturedProducts(){
         <img src='${img}' class='h-56 w-full object-cover rounded mb-4'>
         <h3 class='font-bold text-xl'>${p.name}</h3>
         <p>${p.desc?.slice(0,50) || ''}...</p>
-        <p class='text-[var(--primary)] font-bold mt-2'>₹${p.price}</p>
+        <div class='mt-3 flex items-center justify-between'>
+          <div class='font-bold text-[var(--primary)]'>₹${p.price}</div>
+          <button class='addFeaturedBtn btn-primary px-3 py-1 rounded' data-id='${docSnap.id}'>Add</button>
+        </div>
       </div>
     `;
+  });
+
+  // Attach handlers for featured product Add buttons
+  document.querySelectorAll('.addFeaturedBtn').forEach(btn => {
+    btn.addEventListener('click', async (e) => {
+      const id = e.currentTarget.dataset.id;
+      try {
+        const docSnap = await getDoc(doc(db, 'products', id));
+        if (!docSnap.exists()) return toast(i18n.t('misc.product_not_found'));
+        const p = docSnap.data();
+        const cart = JSON.parse(localStorage.getItem('swadeshi_cart') || '[]');
+        const existing = cart.find(i => i.id === id);
+        if (existing) existing.qty += 1;
+        else cart.push({ id, name: p.name, price: p.price, qty: 1, sellerId: p.sellerId, img: (p.images && p.images[0]) || '' });
+        localStorage.setItem('swadeshi_cart', JSON.stringify(cart));
+        document.dispatchEvent(new Event('cart-updated'));
+        try { updateCartCount(); } catch (e) { /* ignore if not available on page */ }
+        toast(i18n.t('misc.added_to_cart_toast'));
+      } catch (err) {
+        console.error('Failed to add featured product to cart', err);
+        toast(i18n.t('misc.product_not_found'));
+      }
+    });
   });
 }
 
