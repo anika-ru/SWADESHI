@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Swadeshi — Home</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary:#8b5a2b;
+      --accent:#d4af37;
+      --light:#f8f3e9;
+      --dark:#3c2f28;
+    }
+    body{font-family:'Poppins',sans-serif;background:var(--light);color:var(--dark);}
+    h1,h2,h3{font-family:'Playfair Display',serif;}
+    .btn-primary{background:var(--primary);color:#fff;}
+    .product-card:hover{transform:translateY(-3px);transition:.2s;}
+  </style>
+</head>
+
+<body class="min-h-screen">
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 bg-white shadow px-6 py-4 z-40">
+  <div class="max-w-6xl mx-auto flex justify-between items-center">
+    <a class="text-2xl font-bold text-[var(--primary)]"><span class="text-[var(--accent)]">SWAD</span>ESHI</a>
+    <div class="flex gap-4 items-center">
+      <a href="index.html">Home</a>
+      <a href="product.html">Shop</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+      <button id="auth-btn" class="btn-primary px-4 py-1 rounded-full">Login</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="pt-24 pb-10">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-6 items-center">
+    <div>
+      <h1 class="text-5xl font-bold text-[var(--primary)]">
+        Handmade for Home — Crafted by Local Artisans
+      </h1>
+      <p class="mt-4 text-lg text-gray-700">
+        Discover unique, sustainable pieces — pottery, sarees, toys and more.
+      </p>
+      <a href="product.html" class="btn-primary px-6 py-3 rounded-full mt-6 inline-block">Shop Now</a>
+    </div>
+    <img src="https://www.thegoodloop.com/wp-content/uploads/2022/01/akhil-pawar-XCd_6nOdzjo-unsplash-1160x754.jpeg"
+         class="rounded-lg shadow hidden md:block">
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<main class="pt-10 max-w-6xl mx-auto px-4">
+  <div id="product-wrap" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+</main>
+
+<script>
+/* ===================== PRODUCTS (UNCHANGED) ===================== */
+const products = [
+  { id:1,name:"Handmade Wooden Bowl",description:"A beautiful handcrafted wooden bowl.",price:499,stock:12,sellerId:"s1",images:["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrgeVlmrFrUa7Auth_L-kth6gIsCX4K9lwMg&s"] },
+  { id:2,name:"Organic Cotton Bag",description:"Eco-friendly organic cotton bag.",price:299,stock:20,sellerId:"s2",images:["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrhS2bfJ2xnVouMsEMS5SVvKlWvYBaIcGdwg&s"] },
+  { id:3,name:"Handwoven Scarf",description:"Warm handwoven scarf.",price:799,stock:5,sellerId:"s3",images:["https://shop.gaatha.com/image/catalog/Vankar-Babubhai-Ladhubhai/20_03_2023/06-(7).jpg"] },
+  { id:4,name:"Ceramic Vase",description:"Elegant ceramic vase for home decor.",price:1200,stock:7,sellerId:"s4",images:["https://www.jiomart.com/images/product/original/rvmxslavhh/artysta-madhubani-series-1-pottery-vase-6-9-inch-black-product-images-orvmxslavhh-p595937294-0-202212012052.jpg"] },
+  { id:5,name:"Madhubani Painting",description:"Authentic hand-painted Madhubani art from Bihar.",price:2500,stock:7,sellerId:"s3",images:["https://cdn.shopify.com/s/files/1/0582/4007/3878/files/ram-wedding.jpg"] },
+  { id:11,name:"Pashmina Stole",description:"Soft Pashmina stole handwoven in Kashmir.",price:3500,stock:10,sellerId:"s11",images:["https://img500.exportersindia.com/product_images/bc-500/dir_106/3158314/pashmina-shawls-1492152238-2808401.jpeg"] },
+  { id:12,name:"Dhokra Tribal Art Figurine",description:"Unique brass figurine made with Dhokra metal casting technique.",price:2000,stock:6,sellerId:"s12",images:["https://storeassets.im-cdn.com/media-manager/realcraftsdotin/ktyz3zgjRNSpW4WR7cAf_three-dhokra-musicians-realcrafts_0x0_webp.jpg"] },
+  { id:13,name:"Kalamkari Wall Hanging",description:"Traditional hand-painted Kalamkari textile from Andhra Pradesh.",price:2200,stock:8,sellerId:"s13",images:["https://www.gangesindia.com/cdn/shop/products/45d6526c39f068b704ebaad0619a888e_1024x.jpg"] },
+{ id: 14, name: "Bidriware Bangles", description: "Elegant Bidriware bangles with intricate silver inlay.", price: 799, stock: 5, sellerId: "s14", images: ["https://www.utsavpedia.com/wp-content/uploads/2013/10/Bidri-Bangles.jpg"] },
+  ];
+
+/* ===================== CART HELPERS ===================== */
+const CART_KEY = "swadeshi_cart";
+
+function getCart(){
+  try{ return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
+  catch{ return []; }
+}
+
+function saveCart(cart){
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  updateCartCount();
+}
+
+function updateCartCount(){
+  const count = getCart().reduce((s,i)=>s+i.qty,0);
+  const el = document.getElementById("cart-count");
+  if(el) el.textContent = count;
+}
+
+/* ===================== RENDER PRODUCTS ===================== */
+const wrap = document.getElementById("product-wrap");
+
+function loadProducts(){
+  wrap.innerHTML = products.map(p=>`
+    <div class="bg-white rounded-lg p-3 shadow product-card">
+      <img src="${p.images[0]}" class="w-full h-48 object-cover rounded"
+           onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'">
+      <h3 class="font-bold text-[var(--primary)] mt-2">${p.name}</h3>
+      <p class="text-sm text-gray-600">${p.description}</p>
+      <div class="mt-2 flex justify-between items-center">
+        <span class="font-bold">₹${p.price}</span>
+        <button class="addToCart btn-primary px-3 py-1 rounded text-sm" data-id="${p.id}">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  `).join("");
+
+  document.querySelectorAll(".addToCart").forEach(btn=>{
+    btn.onclick = ()=>{
+      const id = +btn.dataset.id;
+      const p = products.find(x=>x.id===id);
+      const cart = getCart();
+      const existing = cart.find(i=>i.id===id);
+      if(existing) existing.qty++;
+      else cart.push({id:p.id,name:p.name,price:p.price,qty:1,img:p.images[0],sellerId:p.sellerId});
+      saveCart(cart);
+      toast("Added to cart");
+    };
+  });
+}
+
+/* ===================== TOAST ===================== */
+function toast(msg){
+  const t = document.createElement("div");
+  t.textContent = msg;
+  t.className = "fixed bottom-20 right-6 bg-[var(--dark)] text-white px-4 py-2 rounded shadow";
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),2000);
+}
+
+/* INIT */
+document.addEventListener("DOMContentLoaded",()=>{
+  updateCartCount();
+  loadProducts();
+});
+</script>
+
+<script type="module">
+  import { embedWidget } from "https://cdn.jsdelivr.net/npm/agent-embed-widget/dist/agent-embed-widget.es.js";
+
+  embedWidget({
+    type: "tray",
+    url: "https://console.thesys.dev/app/zDO9tds5nyYW0QePgt2OF",
+    theme: "light", // "dark" or "light". this currently only affects the widget toggle button's appearance
+  });
+</script>
+</script>
+</body>
+</html>
